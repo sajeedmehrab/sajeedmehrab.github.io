@@ -1,0 +1,52 @@
+/* Visual style based on https://jaydenteoh.github.io/ */
+/* Space Mono font, SIL Open Font License: https://github.com/googlefonts/spacemono */
+@font-face { font-family: "Space Mono"; font-weight: 400; font-display: swap; src: url("fonts/space-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "Space Mono"; font-weight: 700; font-display: swap; src: url("fonts/space-mono-700.woff2") format("woff2"); }
+
+* { box-sizing: border-box; }
+
+:root {
+  --text: #1a1a1a;
+  --text-secondary: #555;
+  --text-muted: #999;
+  --link: #2563eb;
+  --link-hover: #1d4ed8;
+  --border: #e0e0e0;
+  font: 400 16px/1.6 "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color: var(--text);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+
+body { margin: 0; }
+a { color: var(--link); text-decoration: none; }
+a:hover { color: var(--link-hover); text-decoration: underline; text-underline-offset: 2px; }
+
+.page { max-width: 1040px; margin: 0 auto; padding: 2rem 2.25rem; }
+
+.top-bar { padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.top-bar nav { display: flex; justify-content: flex-end; gap: 1.75rem; font-size: 1.1rem; }
+.top-bar a { color: var(--text); }
+.top-bar a:hover, .top-bar a.active { color: var(--link); text-decoration: none; }
+
+.bio { padding-top: 1.5rem; }
+h1 { margin: 0 0 1.25rem; font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.01em; }
+.bio p { margin: 0 0 0.9rem; line-height: 1.7; }
+.bio ul { margin: 0 0 0.9rem; padding-left: 1.5rem; line-height: 1.7; }
+.bio li { margin-bottom: 0.25rem; }
+.bio .contact-row { display: flex; justify-content: center; gap: 0.75rem; margin-top: 1.75rem; }
+.sep { color: var(--text-muted); }
+
+#news { margin-top: 3rem; }
+h2 { margin: 0 0 1.25rem; padding-top: 2rem; border-top: 1px solid var(--border); font-size: 1.35rem; }
+.news-box { height: 14rem; overflow-y: auto; padding: 1rem 1.25rem; border: 1px solid var(--border); border-radius: 8px; }
+.news-list { list-style: none; margin: 0; padding: 0; }
+.news-list li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; margin-bottom: 0.85rem; font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
+.news-list .date { color: var(--text); font-weight: 700; }
+
+@media (max-width: 768px) {
+  .page { padding: 1rem 0.875rem; }
+  .top-bar { padding-bottom: 0.75rem; }
+  h1 { font-size: 1.75rem; }
+  .news-list li { grid-template-columns: 1fr; gap: 0; }
+}
