@@ -28,6 +28,11 @@
 <p class="date">December 8, 2026</p>
 </header>
 
+<div class="abstract">
+<h2>Abstract</h2>
+<p>We investigate hybrid weight-space programming (WSP), combining LLM-driven neural network weight editing with gradient-based optimization. Rather than treating weight-space programming as an alternative to gradient descent, we use a weight programmer to diagnose model failures and discover task-relevant tensors and optimization subspaces. Starting from the original pretrained checkpoint, we restrict gradient-based fine-tuning to these identified parameters or directions. Experiments on CLIP, SAM3, and LISA investigate when reasoning-guided parameter-efficient fine-tuning can outperform direct weight edits, preserve existing capabilities, and complement conventional optimization.</p>
+</div>
+
 <div class="tldr"><p><strong>TL;DR:</strong> A large language model (LLM) functioning as a weight programmer can diagnose model failures and directly modify weights, and our primary finding is that such edits can also reveal informative tensors or directions for subsequent gradient-based training. When training is restricted to these identified tensors or directions, starting from the original checkpoint, performance can surpass that achieved by the weight programmer's direct edit. We demonstrate this approach on CLIP and SAM3, and further investigate its effectiveness using LISA and a fine-tuned SAM3 checkpoint.</p></div>
 
 <figure><a href="assets/img/figures/fig01_teaser.png"><img src="assets/img/figures/fig01_teaser.png" width="1888" height="752" alt="Diagnose: water backgrounds push CLIP toward waterbird. Edit: the weight programmer improves accuracy on the hardest group of bird photos without gradients. Train: gradient training where the weight programmer edits improves on the direct edit."></a><figcaption>Figure 1. The weight programmer identifies the locations for editing, and gradient-based training in these same tensors or directions can further improve upon the direct edit.</figcaption></figure>

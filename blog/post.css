@@ -20,7 +20,10 @@
 .post .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25em 1.75em; margin: 1.75rem 0 0; line-height: 1.5; }
 .post .date { margin: 0.75rem 0 0; font-size: 1rem; color: #6b7280; }
 
-.post section, .post > figure, .tldr, .toc { max-width: 848px; margin-left: auto; margin-right: auto; }
+.post section, .post > figure, .tldr, .toc, .abstract { max-width: 848px; margin-left: auto; margin-right: auto; }
+.abstract { margin-bottom: 3rem; padding: 2.5rem 2rem; border-radius: 8px; background: #f9fafb; }
+.abstract h2 { text-align: center; }
+.post .abstract p { margin: 0; }
 .post section { padding-top: 3rem; scroll-margin-top: 1rem; }
 .post section + section::before { content: "·  ·  ·"; display: block; margin-bottom: 3rem; padding-left: 0.6em; text-align: center; font: 700 1.6rem/1 "Space Mono", monospace; letter-spacing: 0.6em; color: #93c5fd; }
 .post h2 { margin: 0 0 1.5rem; padding: 0; border: 0; font-size: 2.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; color: #1a1a1a; }
@@ -76,6 +79,7 @@
   .hero { margin: 1.5rem auto 2rem; }
   .hero h1 { font-size: 1.75rem; }
   .post section { padding-top: 1.75rem; }
+  .abstract { margin-bottom: 2rem; padding: 1.5rem 1rem; }
   .post section + section::before { margin-bottom: 2rem; font-size: 1rem; }
   .post h2 { margin-bottom: 1rem; font-size: 1.6rem; }
   .post h3 { margin-top: 1.75rem; font-size: 1.3rem; }
