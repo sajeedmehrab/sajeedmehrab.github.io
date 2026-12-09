@@ -13,6 +13,7 @@
   --link-hover: #1d4ed8;
   --border: #e0e0e0;
   font: 400 16px/1.6 "Space Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+  color-scheme: light;
   color: var(--text);
   background: #fff;
   -webkit-font-smoothing: antialiased;
@@ -24,10 +25,12 @@ a:hover { color: var(--link-hover); text-decoration: underline; text-underline-o
 
 .page { max-width: 1040px; margin: 0 auto; padding: 2rem 2.25rem; }
 
-.top-bar { padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
-.top-bar nav { display: flex; justify-content: flex-end; gap: 1.75rem; font-size: 1.1rem; }
+.top-bar { display: flex; align-items: baseline; padding-bottom: 1.25rem; border-bottom: 1px solid var(--border); }
+.top-bar nav { display: flex; margin-left: auto; gap: 1.75rem; font-size: 1.1rem; }
 .top-bar a { color: var(--text); }
 .top-bar a:hover, .top-bar a.active { color: var(--link); text-decoration: none; }
+
+.top-bar .brand { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.01em; }
 
 .bio { padding-top: 1.5rem; }
 h1 { margin: 0 0 1.25rem; font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.01em; }

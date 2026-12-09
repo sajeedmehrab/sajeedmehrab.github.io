@@ -1,0 +1,84 @@
+/* Blog post layout, based on https://jaydenteoh.github.io/blog/2026/nextlat */
+/* Crimson Pro font, SIL Open Font License: ../fonts/OFL-crimson-pro.txt */
+@font-face { font-family: "Crimson Pro"; font-style: normal; font-weight: 400 700; font-display: swap; src: url("../fonts/crimson-pro-normal.woff2") format("woff2"); }
+@font-face { font-family: "Crimson Pro"; font-style: italic; font-weight: 400 700; font-display: swap; src: url("../fonts/crimson-pro-italic.woff2") format("woff2"); }
+
+.post { --soft: #dbeafe; padding-bottom: 5rem; font-family: "Crimson Pro", Charter, Georgia, serif; font-size: 1.5rem; line-height: 1.7; color: #2c2c2c; }
+.post p, .post ul { margin: 0 0 1.1rem; }
+.post ul { padding-left: 1.5rem; }
+.post li { margin-bottom: 0.4rem; }
+.post strong { color: #1a1a1a; }
+.post code { padding: 0.1rem 0.35rem; border-radius: 3px; background: #f3f4f6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8em; overflow-wrap: anywhere; }
+
+.post .back { margin: 1rem 0 2rem; font: 0.85rem/1.6 "Space Mono", monospace; }
+.back a { color: var(--text-muted); }
+.back a:hover { color: var(--text); text-decoration: none; }
+
+.hero { position: relative; max-width: 848px; margin: 2.5rem auto 3rem; text-align: center; }
+.hero::before { content: ""; position: absolute; z-index: -1; top: -1rem; left: 50%; width: min(90%, 640px); height: 220px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse at center, var(--soft) 0%, transparent 70%); opacity: 0.45; filter: blur(8px); }
+.hero h1 { margin: 0; font-size: 2.5rem; letter-spacing: -0.02em; }
+.post .authors { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25em 1.75em; margin: 1.75rem 0 0; line-height: 1.5; }
+.post .date { margin: 0.75rem 0 0; font-size: 1rem; color: #6b7280; }
+
+.post section, .post > figure, .tldr, .toc { max-width: 848px; margin-left: auto; margin-right: auto; }
+.post section { padding-top: 3rem; scroll-margin-top: 1rem; }
+.post section + section::before { content: "·  ·  ·"; display: block; margin-bottom: 3rem; padding-left: 0.6em; text-align: center; font: 700 1.6rem/1 "Space Mono", monospace; letter-spacing: 0.6em; color: #93c5fd; }
+.post h2 { margin: 0 0 1.5rem; padding: 0; border: 0; font-size: 2.375rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.025em; color: #1a1a1a; }
+.post h3 { margin: 2.5rem 0 0.75rem; font-size: 1.75rem; font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; color: #1a1a1a; }
+.post section > p a, .post section > ul a { color: #1a5490; text-decoration: underline; text-underline-offset: 2px; }
+
+.post figure { margin-top: 1.75rem; margin-bottom: 1.75rem; text-align: center; }
+.post section figure { margin-left: 0; margin-right: 0; }
+.post figure img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.post figcaption { margin-top: 0.6rem; font-size: 1.1rem; line-height: 1.45; font-style: italic; color: #6b7280; }
+
+.table-wrap { margin: 0 0 1.5rem; overflow-x: auto; }
+.post table { width: 100%; border-collapse: collapse; font-size: 1.15rem; line-height: 1.35; }
+.post th, .post td { padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.post thead th { border-top: 1px solid var(--border); vertical-align: bottom; color: #1a1a1a; }
+
+.toc a { color: #2c2c2c; }
+.toc a:hover { text-decoration: none; }
+.toc { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; padding-top: 1.5rem; font-size: 1.05rem; line-height: 1.4; }
+.toc a { padding: 0.3rem 0.95rem; border: 1px solid #d1d5db; border-radius: 999px; }
+.toc a:hover, .toc a.active { border-color: var(--link); background: var(--soft); color: var(--link-hover); }
+
+/* Contents move to the left side when the window is wide enough */
+@media (min-width: 1340px) {
+  .toc { position: fixed; top: 10rem; left: 1.25rem; width: 12.5rem; max-height: calc(100vh - 11rem); overflow-y: auto; display: block; margin: 0; padding: 0; }
+  .toc span { display: block; margin-bottom: 1rem; font: 700 0.8rem/1.4 "Space Mono", monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--link); }
+  .toc a { display: block; padding: 0.4rem 0 0.4rem 1rem; border: 0; border-left: 2px solid #e5e7eb; border-radius: 0; line-height: 1.3; color: #6b7280; }
+  .toc a:hover, .toc a.active { border-color: var(--link); background: none; }
+  .toc a.active { font-weight: 600; }
+}
+
+.cite { position: relative; white-space: nowrap; }
+.post .cite > a { padding: 0.05em 0.2em; border-radius: 3px; font-size: 0.85em; font-weight: 600; color: var(--link); text-decoration: none; }
+.post .cite > a:hover { background: var(--soft); }
+.cite-tip { position: absolute; z-index: 50; bottom: calc(100% + 0.4rem); left: 50%; width: 20rem; padding: 0.7rem 0.9rem; transform: translateX(-50%); border: 1px solid #d1d5db; border-radius: 6px; background: #fff; box-shadow: 0 6px 24px #0f172a2e; font-size: 1rem; line-height: 1.4; white-space: normal; color: #2c2c2c; visibility: hidden; opacity: 0; transition: opacity 0.18s; pointer-events: none; }
+.cite:hover .cite-tip, .cite > a:focus-visible + .cite-tip { visibility: visible; opacity: 1; }
+.cite-tip b, .cite-tip i { display: block; }
+
+.bibtex { position: relative; }
+.bibtex pre { margin: 0; padding: 1.25rem 5rem 1.25rem 1.5rem; border: 1px solid #dde3eb; border-radius: 8px; background: #eef2f7; font-size: 0.95rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bibtex code { padding: 0; background: none; font-size: 1em; }
+.bibtex button { position: absolute; top: 0.6rem; right: 0.6rem; padding: 0.25rem 0.6rem; border: 1px solid #d6dce4; border-radius: 6px; background: #fff; color: #6b7280; font: 0.75rem "Space Mono", monospace; cursor: pointer; }
+.bibtex button:hover { border-color: #9ca3af; color: #1f2937; }
+
+.references ol { margin: 0; padding-left: 1.5rem; font-size: 1.1rem; line-height: 1.5; color: #6b7280; }
+.references li { scroll-margin-top: 1rem; }
+
+/* Citation popups need room on both sides of the text */
+@media (max-width: 1200px) { .cite-tip { display: none; } }
+
+@media (max-width: 768px) {
+  .post { font-size: 1.15rem; line-height: 1.6; }
+  .hero { margin: 1.5rem auto 2rem; }
+  .hero h1 { font-size: 1.75rem; }
+  .post section { padding-top: 1.75rem; }
+  .post section + section::before { margin-bottom: 2rem; font-size: 1rem; }
+  .post h2 { margin-bottom: 1rem; font-size: 1.6rem; }
+  .post h3 { margin-top: 1.75rem; font-size: 1.3rem; }
+  .post figcaption, .references ol { font-size: 1rem; }
+  .post table { min-width: 620px; font-size: 1rem; }
+}
