@@ -44,6 +44,12 @@ h2 { margin: 0 0 1.25rem; padding-top: 2rem; border-top: 1px solid var(--border)
 .news-list li { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; margin-bottom: 0.85rem; font-size: 0.9rem; line-height: 1.65; color: var(--text-secondary); }
 .news-list .date { color: var(--text); font-weight: 700; }
 
+.blog { padding-top: 1.5rem; }
+.post-card { margin-bottom: 1.5rem; padding: 1.5rem; border: 1px solid var(--border); border-radius: 8px; }
+.post-card h2 { margin: 0 0 0.5rem; padding: 0; border: 0; font-size: 1.2rem; line-height: 1.3; }
+.post-card p { margin: 0; font-size: 0.9rem; color: var(--text-secondary); }
+.post-card .post-date { margin-top: 0.35rem; color: var(--text-muted); }
+
 @media (max-width: 768px) {
   .page { padding: 1rem 0.875rem; }
   .top-bar { padding-bottom: 0.75rem; }
